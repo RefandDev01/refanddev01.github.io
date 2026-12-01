@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Biografi & Sejarah - Gibran Rakabuming Raka</title>
+
+    <!-- GABUNGAN CSS DARI ini-css-gwah.css -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f4f8;
+            color: #222222;
+        }
+
+        /* Bagian Header & Navigasi 3 Button */
+        header {
+            text-align: center;
+            padding: 28px 20px;
+            background: linear-gradient(135deg, #1475ff, #0d47a1);
+            color: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .header-desc {
+            margin: 8px 0 18px;
+            font-size: 14px;
+            color: #e2eeff;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-nav:hover,
+        .btn-nav.active {
+            background-color: #ffffff;
+            color: #1475ff;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Kartu Utama Portofolio (Gabungan style.css modul & yaw.css) */
+        .profile-card {
+            width: 92%;
+            max-width: 680px;
+            margin: 30px auto;
+            padding: 30px 25px;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1px solid #d1e3f6;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Bingkai Foto Profil Lingkaran Gradasi */
+        .foto-border {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #2196f3, #00e5ff, #1745ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #ffffff;
+        }
+
+        .profile-card h2 {
+            color: #1475ff;
+            margin: 10px 0 5px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #555555;
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+        /* Pengaturan Tampilan Tiap Section (Tab) */
+        .content-section {
+            display: none;
+            margin-top: 25px;
+            text-align: left;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .content-section.active-section {
+            display: block;
+        }
+
+        .content-section h3 {
+            color: #1475ff;
+            border-bottom: 2px solid #d1ebf6;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        /* Kotak Biodata & Biografi */
+        .biodata-box,
+        .biografi-box {
+            background-color: #f8faff;
+            border: 1px solid #d8e6f3;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.6;
+            color: #333333;
+        }
+
+        .biodata-box p,
+        .biografi-box p {
+            margin: 10px 0;
+        }
+
+        .biodata-box ul,
+        .biografi-box ul {
+            margin: 6px 0 12px 20px;
+            padding: 0;
+        }
+
+        .biografi-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Kotak Sumber Referensi Tempo.co di dalam Biografi */
+        .source-box {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed #b8d0e8;
+            font-size: 13px;
+        }
+
+        .source-box a,
+        footer a {
+            color: #1475ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .source-box a:hover,
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Kotak Video Iframe Responsif (Rasio 16:9) */
+        .video-intro {
+            color: #444444;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Rasio layar 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            background-color: #000000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Kotak Kutipan / Pesan Pemuda */
+        .quote-box {
+            margin-top: 18px;
+            background-color: #eef6ff;
+            border-left: 4px solid #1475ff;
+            padding: 12px 16px;
+            border-radius: 6px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #2c3e50;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        /* Footer Copyright Developer */
+        footer {
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 14px;
+            color: #444444;
+            background-color: #e2ecf7;
+            border-top: 1px solid #c8d9ed;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+
+        .footer-sub {
+            font-size: 12px;
+            color: #666666;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & 3 BUTTON LINK NAVIGASI -->
+    <header>
+        <h1>Portofolio Tokoh Nasional</h1>
+        <p class="header-desc">Identitas, Catatan Sejarah Ketatanegaraan, dan Dokumentasi Pernyataan</p>
+        
+        <nav class="nav-buttons">
+            <button class="btn-nav active" onclick="tampilkanBagian('identitas', this)">1. Identitas Tokoh</button>
+            <button class="btn-nav" onclick="tampilkanBagian('biografi', this)">2. Biografi & Sejarah (Tempo.co)</button>
+            <button class="btn-nav" onclick="tampilkanBagian('video-pesan', this)">3. Video & Pesan Pemuda</button>
+        </nav>
+    </header>
+
+    <!-- BODY / MAIN CONTENT -->
+    <main class="profile-card">
+
+        <!-- Bingkai Foto Gradasi -->
+        <div class="foto-border">
+            <img 
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiR8h4NfHJFmdZQ97zzp9CMl5f19Y5OqhxHUvvWc_7d_KCieKwRdehJBKgraKIudgeOPDU2xMlFrIuq2hDC4ELjNp77tOzyrYMD7gQB-TqKSxj-TlghG5sHGKB-qEsLRA8hN5PYDsSHTQpCBSuuAqN6p5smwk9-bVYmu5SgpEcWZCg0yJqlrqm3yhAZFOpK/s320/Screenshot_2026-11-24_09-25-30.png" 
+                alt="Foto Gibran Rakabuming Raka" 
+                class="profile-photo">
+        </div>
+
+        <h2 id="figureName">Gibran Rakabuming Raka</h2>
+        <p class="subtitle"><strong id="figureRole">Wakil Presiden RI ke-14 (2024–2026) & Wali Kota Surakarta ke-18</strong></p>
+
+        <!-- BAGIAN 1: IDENTITAS / BIODATA (Tombol 1) -->
+        <section id="identitas" class="content-section active-section">
+            <h3>Identitas & Biodata Tokoh</h3>
+            <div class="biodata-box">
+                <p><strong>Nama Lengkap:</strong> <span id="fullName">Gibran Rakabuming Raka</span></p>
+                <p><strong>Tempat, Tanggal Lahir:</strong> <span id="birthInfo">Surakarta, 1 Oktober 1987</span></p>
+                <p><strong>Orang Tua:</strong> Ir. H. Joko Widodo & Hj. Iriana</p>
+                <p><strong>Pasangan:</strong> Selvi Ananda (menikah 11 Juni 2015)</p>
+                <p><strong>Anak:</strong> Jan Ethes Srinarendra & La Lembah Manah</p>
+                <p><strong>Riwayat Jabatan Publik:</strong></p>
+                <ul>
+                    <li>Wali Kota Surakarta ke-18 (2021–2024)</li>
+                    <li>Wakil Presiden Republik Indonesia ke-14 (20 Oktober 2024 – 12 November 2026)</li>
+                </ul>
+                <p><strong>Latar Belakang Wirausaha:</strong> Chilli Pari Catering (2010), Markobar (2015), Goola & Mangkokku (2019)</p>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: BIOGRAFI & CATATAN SEJARAH BERDASARKAN TEMPO.CO (Tombol 2) -->
+        <section id="biografi" class="content-section">
+            <h3>Biografi & Beda Sejarah Lengsernya Tokoh Bangsa</h3>
+            <div class="biografi-box">
+                <p>
+                    <strong>1. Perjalanan Karier hingga Panggung Nasional:</strong> 
+                    Memulai kiprah sebagai pengusaha kuliner di Surakarta pada 2010, Gibran terjun ke dunia politik dengan menjabat sebagai Wali Kota Surakarta (2021–2024) sebelum terpilih mendampingi Presiden Prabowo Subianto sebagai Wakil Presiden RI ke-14 pada Pilpres 2024. Pada 12 November 2026, ia resmi menyerahkan surat pengunduran diri dari jabatan Wakil Presiden RI.
+                </p>
+                <p>
+                    <strong>2. Fakta Putusan MK dan MA Terkait Syarat Ijazah:</strong> 
+                    Berdasarkan laporan verifikasi <em>Tempo.co</em> (23 November 2026), Gibran menanggalkan jabatannya setelah Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA) menerbitkan putusan terkait keabsahan penyetaraan ijazah pendidikan menengah atas (SMA) sebagai syarat pencalonan wakil presiden. MK menyatakan tidak menemukan bukti meyakinkan bahwa Gibran memiliki ijazah atau diploma luar negeri yang sah untuk disetarakan dengan pendidikan minimal tamat SMA sesuai UU Pemilu, sementara amar putusan MA membatalkan serta menyatakan tidak sah surat keterangan penyetaraan pendidikan setara SMA milik Gibran yang digunakan saat mendaftar Pilpres 2024.
+                </p>
+                <p>
+                    <strong>3. Beda Sejarah dengan Bung Hatta (1956) dan Gus Dur (2001):</strong> 
+                    Di media sosial, sempat beredar puluhan konten yang menyamakan mundurnya Gibran dengan Wakil Presiden pertama RI Mohammad Hatta dan Presiden keempat RI Abdurrahman Wahid (Gus Dur). Penelusuran sejarah <em>Tempo.co</em> membuktikan ketiganya memiliki latar belakang yang bertolak belakang:
+                </p>
+                <ul>
+                    <li><strong>Mohammad Hatta (1 Desember 1956):</strong> Mengundurkan diri secara sukarela setelah 11 tahun mendampingi Sukarno akibat perbedaan ideologis dan konsep demokrasi yang prinsipil pada era Demokrasi Parlementer.</li>
+                    <li><strong>Abdurrahman Wahid / Gus Dur (23 Juli 2001):</strong> Diberhentikan oleh MPR melalui Sidang Istimewa akibat kebuntuan politik dan krisis konstitusional terbuka antara presiden dan elite partai di parlemen.</li>
+                    <li><strong>Gibran Rakabuming Raka (12 November 2026):</strong> Mengundurkan diri menyusul putusan hukum MK dan MA terkait pelanggaran syarat administrasi penyetaraan ijazah pada pencalonan Pilpres 2024.</li>
+                </ul>
+                <p>
+                    <strong>4. Tinjauan Pakar Politik:</strong> 
+                    Peneliti Laboratorium Psikologi Politik Universitas Indonesia, Wawan Kurniawan, menilai penyamaan mundurnya Gibran dengan Bung Hatta dan Gus Dur merupakan analogi keliru yang memanfaatkan taktik <em>illusory pattern perception</em> (persepsi pola ilusi) untuk menggeser fokus publik dari putusan hukum MK dan MA. Senada dengan itu, Dosen Politik dan Pemerintahan FISIP UGM, Abdul Gaffar Karim, menyebutkan bahwa pencatutan nama tokoh reformis seperti Gus Dur digunakan di media sosial untuk meminjam wibawa moral demi membangun simpati publik.
+                </p>
+
+                <!-- Pencantuman Sumber Referensi Tempo.co -->
+                <p class="source-box">
+                    <strong>Sumber Referensi Utama:</strong> 
+                    <a href="https://www.tempo.co/cekfakta/beda-sejarah-lengsernya-hatta-gus-dur-dan-gibran-2306282" target="_blank" rel="noopener noreferrer">
+                        Tempo.co - Beda Sejarah Lengsernya Hatta, Gus Dur, dan Gibran (23 November 2026)
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: VIDEO & PESAN PEMUDA BANGSA (Tombol 3) -->
+        <section id="video-pesan" class="content-section">
+            <h3>Video Pernyataan Resmi & Pesan Pemuda Bangsa</h3>
+            <p class="video-intro">
+                Dokumentasi video pidato pengunduran diri Gibran Rakabuming Raka pada 12 November 2026 (dapat kamu ganti bagian <code>src</code>-nya dengan file video deploy milikmu sendiri):
+            </p>
+
+            <!-- IFRAME VIDEO -->
+            <div class="video-container">
+                <iframe 
+                    id="videoFrame"
+                    src="https://files.catbox.moe/ha77mr.mp4" 
+                    title="Pernyataan Resmi Gibran Rakabuming Terkait Pengunduran Diri sebagai Wakil Presiden RI"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="quote-box">
+                <p class="quote">
+                    <strong>Pesan untuk Anak Muda dalam Pidato:</strong> "Khusus untuk anak-anak muda Indonesia, jangan pernah merasa terlalu muda untuk mewujudkan mimpi besar, jangan pernah merasa terlalu kecil untuk melakukan perubahan, dan jangan pernah berhenti peduli dan mencintai Indonesia."
+                </p>
+                <p class="quote">
+                    <strong>Perbandingan Klaim Pidato vs Verifikasi Tempo.co:</strong> Dalam pidato perpisahannya, Gibran sempat mengeklaim bahwa keputusannya berhenti tidak berkaitan dengan ijazah. Namun, verifikasi <em>Cek Fakta Tempo.co</em> mencatat bahwa pengunduran diri tersebut terjadi setelah keluarnya putusan MK dan MA yang membatalkan keabsahan surat penyetaraan ijazah setara SMA miliknya sebagai syarat pencalonan Wakil Presiden.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER DENGAN COPYRIGHT DEVELOPER & SUMBER TEMPO -->
+    <footer>
+        <p>&copy; 2026 Copyright Developer: <strong>[RefandDev01]</strong>. All Rights Reserved.</p>
+        <p class="footer-sub">
+            Sumber Referensi: 
+            <a href="https://www.tempo.co/cekfakta/beda-sejarah-lengsernya-hatta-gus-dur-dan-gibran-2306282" target="_blank" rel="noopener noreferrer">Tempo.co (Beda Sejarah Lengsernya Hatta, Gus Dur, dan Gibran)</a> 
+            &bull; Struktur Dasar Web Development
+        </p>
+    </footer>
+
+    <!-- GABUNGAN JAVASCRIPT DARI script_2.js -->
+    <script>
+        // 1. Mengisi data profil utama menggunakan ID (sesuai konsep modul ajar)
+        let namaTokoh = "Gibran Rakabuming Raka";
+        let jabatanTokoh = "Wakil Presiden RI ke-14 (2024–2026) & Wali Kota Surakarta ke-18";
+
+        document.getElementById("figureName").textContent = namaTokoh;
+        document.getElementById("figureRole").textContent = jabatanTokoh;
+
+        // 2. Fungsi untuk berpindah tab konten saat 3 Button di Header diklik
+        function tampilkanBagian(idBagian, tombolDiklik) {
+            // Sembunyikan semua section terlebih dahulu
+            let semuaSection = document.querySelectorAll(".content-section");
+            semuaSection.forEach(function(section) {
+                section.classList.remove("active-section");
+            });
+
+            // Tampilkan section yang dipilih berdasarkan ID
+            document.getElementById(idBagian).classList.add("active-section");
+
+            // Ubah tampilan tombol yang sedang aktif di Header
+            let semuaTombol = document.querySelectorAll(".btn-nav");
+            semuaTombol.forEach(function(tombol) {
+                tombol.classList.remove("active");
+            });
+            tombolDiklik.classList.add("active");
+        }
+    </script>
+</body>
+</html>
