@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>masyaAllah</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --card: #111827;
+    --accent: #10b981;
+    --text: #f3f4f6;
+    --muted: #6b7280;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+  
+  .player-card { width: 100%; max-width: 380px; background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid #1f2937; }
+  
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-weight: 600; }
+  #fileName { font-size: 15px; font-weight: 600; color: var(--text); margin: 6px 0 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  
+  .timer-box { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  #currTime { color: var(--accent); font-weight: 600; }
+  
+  .seek-bar { width: 100%; height: 5px; accent-color: var(--accent); cursor: pointer; margin-bottom: 24px; background: #1f2937; border-radius: 4px; }
+  
+  .controls { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 8px; margin-bottom: 16px; }
+  button { background: #1f2937; color: var(--text); border: none; padding: 10px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.15s; }
+  button:hover { opacity: 0.85; }
+  .btn-play { background: var(--accent); color: #052e16; }
+  .btn-file { width: 100%; background: transparent; border: 1px dashed #374151; color: var(--muted); font-size: 12px; padding: 10px; }
+  .btn-file:hover { border-color: var(--accent); color: var(--text); }
+
+  .vol-box { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .vol-bar { flex: 1; height: 5px; accent-color: var(--accent); cursor: pointer; background: #1f2937; border-radius: 4px; }
+  #volVal { width: 34px; text-align: right; color: var(--accent); font-weight: 600; }
+
+  #playlist { margin-top: 16px; max-height: 140px; overflow-y: auto; border-top: 1px solid #1f2937; padding-top: 8px; display: none; }
+  .track { font-size: 12px; padding: 7px 8px; color: var(--muted); cursor: pointer; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track:hover { background: #1f2937; color: var(--text); }
+  .track.active { color: var(--accent); font-weight: 600; background: rgba(16, 185, 129, 0.1); }
+</style>
+</head>
+<body>
+
+<div class="player-card">
+  <div class="label">Selected File</div>
+  <div id="fileName">Belum ada file dipilih</div>
+
+  <div class="timer-box">
+    <span id="currTime">00:00</span>
+    <span id="totalTime">00:00</span>
+  </div>
+  
+  <input type="range" id="seekBar" class="seek-bar" value="0" min="0" step="1">
+
+  <div class="controls">
+    <button id="prevBtn">Prev</button>
+    <button id="playBtn" class="btn-play">Play</button>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <div class="vol-box">
+    <span>VOL</span>
+    <input type="range" id="volBar" class="vol-bar" value="1" min="0" max="1" step="0.01">
+    <span id="volVal">100%</span>
+  </div>
+
+  <button class="btn-file" onclick="document.getElementById('fileInput').click()">+ Pilih File Audio Lokal</button>
+  <input type="file" id="fileInput" multiple hidden accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac">
+
+  <div id="playlist"></div>
+</div>
+
+<script>
+  const audio = new Audio();
+  const fileInput = document.getElementById('fileInput');
+  const fileName = document.getElementById('fileName');
+  const currTime = document.getElementById('currTime');
+  const totalTime = document.getElementById('totalTime');
+  const seekBar = document.getElementById('seekBar');
+  const playBtn = document.getElementById('playBtn');
+  const playlist = document.getElementById('playlist');
+  const volBar = document.getElementById('volBar');
+  const volVal = document.getElementById('volVal');
+
+  let files = [];
+  let index = 0;
+  let activeUrl = null;
+
+  const formatTime = (sec) => {
+    if (!sec || isNaN(sec)) return '00:00';
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  fileInput.onchange = () => {
+    if (!fileInput.files.length) return;
+    files = [...fileInput.files];
+    playlist.style.display = files.length > 1 ? 'block' : 'none';
+    playlist.innerHTML = '';
+    
+    files.forEach((f, i) => {
+      const item = document.createElement('div');
+      item.className = 'track';
+      item.textContent = `${i + 1}. ${f.name}`;
+      item.onclick = () => loadTrack(i);
+      playlist.appendChild(item);
+    });
+    loadTrack(0);
+  };
+
+  function loadTrack(i) {
+    if (!files.length) return;
+    index = (i + files.length) % files.length;
+    
+    // Hapus URL lama dari RAM agar tidak bengkak saat multitasking
+    if (activeUrl) URL.revokeObjectURL(activeUrl);
+    
+    activeUrl = URL.createObjectURL(files[index]);
+    audio.src = activeUrl;
+    fileName.textContent = files[index].name;
+    document.title = `▶ ${files[index].name}`;
+    audio.play();
+    playBtn.textContent = 'Pause';
+
+    document.querySelectorAll('.track').forEach((el, idx) => {
+      el.classList.toggle('active', idx === index);
+    });
+  }
+
+  playBtn.onclick = () => {
+    if (!audio.src) return;
+    if (audio.paused) { audio.play(); playBtn.textContent = 'Pause'; }
+    else { audio.pause(); playBtn.textContent = 'Play'; }
+  };
+
+  document.getElementById('prevBtn').onclick = () => loadTrack(index - 1);
+  document.getElementById('nextBtn').onclick = () => loadTrack(index + 1);
+
+  audio.ontimeupdate = () => {
+    currTime.textContent = formatTime(audio.currentTime);
+    seekBar.value = Math.floor(audio.currentTime);
+  };
+
+  audio.onloadedmetadata = () => {
+    totalTime.textContent = formatTime(audio.duration);
+    seekBar.max = Math.floor(audio.duration);
+  };
+
+  seekBar.oninput = () => { audio.currentTime = seekBar.value; };
+  volBar.oninput = () => {
+    audio.volume = volBar.value;
+    volVal.textContent = `${Math.round(volBar.value * 100)}%`;
+  };
+  audio.onended = () => loadTrack(index + 1);
+</script>
+</body>
+</html>
